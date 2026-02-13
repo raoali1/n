@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine · love quiz · moving heart · most attractive</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffdde1 0%, #fbb1c2 50%, #ff9eb5 100%);
+      font-family: 'Segoe UI', 'Quicksand', cursive, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 1rem;
+    }
+
+    /* floating glitter overlay */
+    body::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: radial-gradient(circle at 20% 30%, rgba(255, 220, 240, 0.4) 0%, transparent 30%),
+                  radial-gradient(circle at 90% 70%, rgba(255, 200, 220, 0.5) 0%, transparent 40%),
+                  repeating-linear-gradient(45deg, rgba(255,255,240,0.1) 0px, rgba(255,255,240,0.1) 2px, transparent 2px, transparent 8px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .valentine-card {
+      position: relative;
+      max-width: 800px;
+      width: 100%;
+      background: rgba(255, 240, 245, 0.7);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 4rem 2rem 4rem 2rem;
+      box-shadow: 0 30px 50px rgba(200, 30, 100, 0.3),
+                  0 0 0 3px #fff9 inset,
+                  0 0 0 7px rgba(255, 120, 160, 0.3);
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      z-index: 10;
+      animation: float-tender 5s infinite alternate ease-in-out;
+    }
+
+    @keyframes float-tender {
+      0% { transform: translateY(0px) rotate(-0.2deg); }
+      100% { transform: translateY(-10px) rotate(0.6deg); }
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #bf2e5c;
+      text-shadow: 3px 3px 0 #ffe2ec, 5px 5px 0 rgba(255, 100, 150, 0.4);
+      letter-spacing: -0.5px;
+      margin-bottom: 0.5rem;
+      transform: rotate(-1deg);
+    }
+
+    .subhead {
+      font-size: 1.6rem;
+      color: #b33b60;
+      background: rgba(255, 255, 255, 0.5);
+      display: inline-block;
+      padding: 0.4rem 2rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      margin: 0.5rem 0 1.5rem 0;
+      font-weight: 600;
+      border: 2px solid white;
+    }
+
+    .floating-emoji {
+      display: flex;
+      justify-content: center;
+      gap: 1.2rem;
+      font-size: 2.8rem;
+      filter: drop-shadow(0 8px 12px #ff95a8);
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .floating-emoji span {
+      display: inline-block;
+      animation: bob 2.8s infinite alternate;
+    }
+    .floating-emoji span:nth-child(2) { animation-delay: 0.3s; }
+    .floating-emoji span:nth-child(3) { animation-delay: 0.7s; }
+    .floating-emoji span:nth-child(4) { animation-delay: 0.2s; }
+    .floating-emoji span:nth-child(5) { animation-delay: 0.9s; }
+
+    @keyframes bob {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-12px) rotate(6deg); }
+    }
+
+    /* ——— moving heart button area ——— */
+    .heart-playground {
+      position: relative;
+      width: 100%;
+      min-height: 210px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0.8rem 0 1rem 0;
+      pointer-events: none;
+    }
+
+    .moving-heart-btn {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      background: transparent;
+      border: none;
+      pointer-events: auto;
+      cursor: pointer;
+      filter: drop-shadow(0 15px 20px #c91e5a);
+      transition: transform 0.2s cubic-bezier(0.2, 1.2, 0.5, 1.5);
+      animation: wildHeart 12s infinite alternate ease-in-out;
+      z-index: 50;
+    }
+
+    @keyframes wildHeart {
+      0% { left: 0%; top: 0%; transform: translate(0, 0) rotate(-8deg); }
+      12% { left: 70%; top: 5%; transform: translate(-40%, 0) rotate(5deg); }
+      25% { left: 20%; top: 80%; transform: translate(0, -40%) rotate(18deg); }
+      37% { left: 85%; top: 40%; transform: translate(-60%, -10%) rotate(-10deg); }
+      50% { left: 10%; top: 70%; transform: translate(0, -20%) rotate(12deg); }
+      62% { left: 65%; top: 85%; transform: translate(-30%, -50%) rotate(-5deg); }
+      75% { left: 40%; top: 15%; transform: translate(-10%, 0) rotate(20deg); }
+      87% { left: 75%; top: 25%; transform: translate(-50%, 0) rotate(-12deg); }
+      100% { left: 90%; top: 90%; transform: translate(-80%, -70%) rotate(3deg); }
+    }
+
+    .moving-heart-btn svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      filter: drop-shadow(0 0 12px #ff4d80);
+      transition: all 0.2s;
+    }
+
+    .heart-gradient {
+      fill: url(#heartLava);
+      stroke: white;
+      stroke-width: 2.5;
+      transition: stroke 0.2s;
+    }
+
+    .moving-heart-btn:hover svg {
+      filter: drop-shadow(0 0 30px #ff1a5e);
+      transform: scale(1.08);
+    }
+
+    .moving-heart-btn:active svg {
+      transform: scale(0.92);
+    }
+
+    /* quiz panel — appears after heart click, super attractive */
+    .quiz-reveal {
+      margin: 2rem 0 1rem 0;
+      background: rgba(255, 230, 240, 0.9);
+      backdrop-filter: blur(8px);
+      border-radius: 70px 20px 70px 20px;
+      padding: 1.8rem 1.5rem;
+      border: 3px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 15px 0 #d45d7a, 0 25px 30px rgba(180, 20, 70, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .quiz-question {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #a02b4f;
+      text-shadow: 1px 1px 0 pink;
+      margin-bottom: 1.2rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem 0 1rem;
+    }
+
+    .quiz-btn {
+      background: white;
+      border: 3px solid #ff98af;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: #b33b5c;
+      box-shadow: 0 6px 0 #e07b96, 0 8px 16px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: 0.1s linear;
+      flex: 0 1 auto;
+      min-width: 160px;
+    }
+
+    .quiz-btn:hover {
+      background: #ffe5ec;
+      transform: translateY(-3px);
+      box-shadow: 0 9px 0 #d45d7a, 0 12px 24px rgba(200,30,80,0.2);
+    }
+
+    .quiz-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #d45d7a;
+    }
+
+    .love-response {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #cc3366;
+      min-height: 4rem;
+      padding: 1rem 0.5rem;
+      background: rgba(255, 200, 220, 0.5);
+      border-radius: 50px;
+      margin-top: 1rem;
+      border: 2px dashed white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .excitement-emoji {
+      font-size: 2.5rem;
+      line-height: 1;
+      animation: pop 0.5s infinite alternate;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.3); }
+    }
+
+    .teaser-line {
+      margin-top: 1.2rem;
+      font-size: 1.5rem;
+      color: #ad3f64;
+      background: rgba(253, 223, 233, 0.8);
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      display: inline-block;
+      font-weight: 500;
+      border: 2px solid white;
+    }
+
+    /* hidden surprise becomes visible */
+    .hidden-at-first {
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .visible-quiz {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+      height: auto;
+      overflow: visible;
+    }
+
+    .candy-float {
+      position: absolute;
+      bottom: 10px;
+      left: 20px;
+      font-size: 2.5rem;
+      opacity: 0.5;
+      animation: rotateSlow 14s linear infinite;
+      z-index: 2;
+    }
+
+    @keyframes rotateSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 550px) {
+      h1 { font-size: 2.7rem; }
+      .moving-heart-btn { width: 120px; height: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="valentine-card">
+    <h1>💞 Be my Valentine? 💞</h1>
+    <div class="subhead">the cutest quiz + moving heart</div>
+
+    <div class="floating-emoji">
+      <span>💘</span><span>💗</span><span>💖</span><span>💕</span><span>💓</span>
+    </div>
+
+    <!-- MOVING HEART BUTTON area -->
+    <div class="heart-playground">
+      <button class="moving-heart-btn" id="movingHeartBtn">
+        <svg viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="heartLava" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff2255" />
+              <stop offset="40%" stop-color="#ff6b8b" />
+              <stop offset="100%" stop-color="#ffb3c6" />
+            </linearGradient>
+            <filter id="glowBig" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="5"/>
+              <feMerge>
+                <feMergeNode in="offsetblur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <path class="heart-gradient" d="M50 20 C12 0, 0 40, 20 60 C35 75, 50 90, 50 90 C50 90, 65 75, 80 60 C100 40, 88 0, 50 20Z" filter="url(#glowBig)"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- initially hidden quiz block - becomes visible after heart click -->
+    <div id="quizBlock" class="quiz-reveal hidden-at-first">
+      <div class="quiz-question" id="questionText">loading love...</div>
+
+      <div class="quiz-options" id="quizOptionsContainer"></div>
+
+      <div class="love-response" id="loveResponse">
+        <span class="excitement-emoji">💌</span> answer & see magic <span class="excitement-emoji">💌</span>
+      </div>
+    </div>
+
+    <div class="teaser-line" id="teaserMessage">
+      <span>❤️‍🔥</span> click the moving heart — start the quiz <span>❤️‍🔥</span>
+    </div>
+
+    <div class="candy-float">🍬🌸🍭💫</div>
+  </div>
+
+  <script>
+    (function() {
+      const heartBtn = document.getElementById('movingHeartBtn');
+      const quizBlock = document.getElementById('quizBlock');
+      const teaser = document.getElementById('teaserMessage');
+      const questionEl = document.getElementById('questionText');
+      const optionsContainer = document.getElementById('quizOptionsContainer');
+      const loveResponse = document.getElementById('loveResponse');
+
+      // ------------------ LOVE QUESTIONS (fun & attractive) -------------------
+      const questions = [
+        {
+          q: "What makes my heart skip?",
+          options: ["Your smile", "Chocolate", "Movies", "All of you 💕"],
+          correct: "All of you 💕",
+          reaction: "💓 Everything about you! 💓"
+        },
+        {
+          q: "Where should our first date be?",
+          options: ["Cloud nine", "Cafe under stars", "Secret garden", "Right here ❤️"],
+          correct: "Right here ❤️",
+          reaction: "🥰 Perfect — as long as I'm with you! 🥰"
+        },
+        {
+          q: "Pick a Valentine superpower:",
+          options: ["Read minds", "Fly to you", "Make hearts float", "Unlimited hugs"],
+          correct: "Unlimited hugs",
+          reaction: "🤗 HUGS! You got it, sweetheart 🤗"
+        },
+        {
+          q: "What color are my eyes when I see you?",
+          options: ["💖 Sparkly pink", "💘 deep red", "💗 heart eyes", "All of the above"],
+          correct: "All of the above",
+          reaction: "✨ you see right through me ✨"
+        },
+        {
+          q: "Choose a love symbol:",
+          options: ["🌹 Red rose", "🐻 teddy", "💌 letter", "∞ infinity"],
+          correct: "∞ infinity",
+          reaction: "♾️ our love has no end! ♾️"
+        }
+      ];
+
+      let currentQuestionIndex = 0;
+      let quizActive = false;     // becomes true after first click
+      let canAnswer = true;
+
+      // function to load a random question (or next)
+      function loadRandomQuestion() {
+        if (!quizActive) return;
+        // random index, attractive variety
+        const randomIdx = Math.floor(Math.random() * questions.length);
+        currentQuestionIndex = randomIdx;
+        const q = questions[currentQuestionIndex];
+
+        questionEl.innerText = q.q;
+        // create option buttons
+        optionsContainer.innerHTML = '';
+        q.options.forEach(opt => {
+          const btn = document.createElement('button');
+          btn.classList.add('quiz-btn');
+          btn.innerText = opt;
+          btn.addEventListener('click', (e) => handleAnswer(opt, q.correct, q.reaction));
+          optionsContainer.appendChild(btn);
+        });
+        // reset response to teasing
+        loveResponse.innerHTML = `<span class="excitement-emoji">🤍</span> pick an option, love <span class="excitement-emoji">🤍</span>`;
+      }
+
+      // handle answer with excitement
+      function handleAnswer(selected, correct, reactionMsg) {
+        if (!canAnswer) return;
+        canAnswer = false; // avoid multi-click mayhem
+
+        // visual excitement: huge emoji burst + extra
+        if (selected === correct) {
+          loveResponse.innerHTML = `<span class="excitement-emoji">🏆💖</span> ${reactionMsg} <span class="excitement-emoji">💖🏆</span>`;
+          // create extra floating hearts
+          for (let i=0; i<6; i++) {
+            setTimeout(() => createFloatingHeart(), i*80);
+          }
+          teaser.innerHTML = `❤️ CORRECT! you know me so well ❤️`;
+        } else {
+          loveResponse.innerHTML = `<span class="excitement-emoji">😳💔</span> oops! but I still adore you <span class="excitement-emoji">💔😳</span>`;
+          teaser.innerHTML = `💘 even wrong answers are cute with you 💘`;
+          createFloatingHeart(); // at least one
+        }
+
+        // after 1.3 sec load new question, allow answer again, and trigger more excitement
+        setTimeout(() => {
+          if (quizActive) {
+            loadRandomQuestion();
+            canAnswer = true;
+            // update teaser with playful text
+            teaser.innerHTML = `💞 new question! keep going love 💞`;
+          }
+        }, 1600);
+      }
+
+      // floating heart burst (attraction)
+      function createFloatingHeart() {
+        const heart = document.createElement('div');
+        heart.innerText = ['❤️','💖','💗','💘','💝','💟'][Math.floor(Math.random()*6)];
+        heart.style.position = 'fixed';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = (window.innerHeight * 0.6) + 'px';
+        heart.style.fontSize = (Math.random() * 40 + 30) + 'px';
+        heart.style.pointerEvents = 'none';
+        heart.style.zIndex = '9999';
+        heart.style.opacity = '0.9';
+        heart.style.filter = 'drop-shadow(0 0 15px hotpink)';
+        heart.style.transition = 'all 2.5s ease-out';
+        document.body.appendChild(heart);
+
+        // float upward and fade
+        setTimeout(() => {
+          heart.style.transform = `translateY(-${window.innerHeight * 0.7}px) rotate(${Math.random()*40-20}deg)`;
+          heart.style.opacity = '0';
+        }, 30);
+        setTimeout(() => heart.remove(), 2700);
+      }
+
+      // ---- moving heart click: reveal quiz & start excitement ----
+      heartBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+
+        // make quiz block visible (if first time)
+        if (!quizActive) {
+          quizBlock.classList.remove('hidden-at-first');
+          quizBlock.classList.add('visible-quiz');
+          teaser.innerHTML = '💋 answer these love questions 💋';
+          quizActive = true;
+          canAnswer = true;
+          loadRandomQuestion(); // loads first question
+
+          // extra excitement: burst hearts
+          for (let i=0; i<12; i++) {
+            setTimeout(() => createFloatingHeart(), i * 100);
+          }
+        } else {
+          // if already active, just load a random question + heart burst
+          loadRandomQuestion();
+          createFloatingHeart();
+          teaser.innerHTML = '✨ another question! you are amazing ✨';
+        }
+
+        // heart button gets extra love scale
+        heartBtn.style.transform = 'scale(1.2)';
+        setTimeout(() => heartBtn.style.transform = '', 200);
+
+        // special additional effect: mini confetti message
+        const surpriseDiv = document.createElement('div');
+        surpriseDiv.innerText = '💘 QUIZ TIME LOVE 💘';
+        surpriseDiv.style.position = 'absolute';
+        surpriseDiv.style.top = '30%';
+        surpriseDiv.style.left = '50%';
+        surpriseDiv.style.transform = 'translate(-50%, -50%)';
+        surpriseDiv.style.background = '#ffb6c1';
+        surpriseDiv.style.padding = '1rem 2rem';
+        surpriseDiv.style.borderRadius = '50px';
+        surpriseDiv.style.fontSize = '2rem';
+        surpriseDiv.style.fontWeight = 'bold';
+        surpriseDiv.style.boxShadow = '0 0 30px fuchsia';
+        surpriseDiv.style.zIndex = '200';
+        surpriseDiv.style.border = '4px solid white';
+        surpriseDiv.style.color = '#b32d54';
+        document.body.appendChild(surpriseDiv);
+        setTimeout(() => surpriseDiv.remove(), 1500);
+      });
+
+      // hover teaser update
+      heartBtn.addEventListener('mouseenter', function() {
+        if (!quizActive) teaser.innerHTML = '💓 click me — big surprise inside 💓';
+      });
+      heartBtn.addEventListener('mouseleave', function() {
+        if (!quizActive) teaser.innerHTML = '❤️‍🔥 click the moving heart — start the quiz ❤️‍🔥';
+      });
+
+      // background sparkle setInterval
+      setInterval(() => {
+        if (Math.random() > 0.7) {
+          createFloatingHeart();
+        }
+      }, 1000);
+
+      // initialize: hidden quiz block
+      quizBlock.classList.add('hidden-at-first');
+    })();
+  </script>
+
+  <!-- additional cute style for hidden class (ensures no layout jump) -->
+  <style>
+    .hidden-at-first {
+      display: none;
+    }
+    .visible-quiz {
+      display: block;
+    }
+    /* override previous conflicting transition if any */
+    .quiz-reveal {
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .hidden-at-first {
+      display: none;
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    .visible-quiz {
+      display: block;
+      opacity: 1;
+      transform: scale(1);
+    }
+  </style>
+
+</body>
+</html>
